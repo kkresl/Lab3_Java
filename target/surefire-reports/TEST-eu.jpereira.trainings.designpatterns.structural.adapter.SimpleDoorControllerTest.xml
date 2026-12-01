@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="eu.jpereira.trainings.designpatterns.structural.adapter.SimpleDoorControllerTest" time="0.359" tests="5" errors="0" skipped="0" failures="0" flakes="0">
+  <properties>
+    <property name="java.specification.version" value="25"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="C:\L3.3\javatrainings\designpatterns\trunk\adapter\target\test-classes;C:\L3.3\javatrainings\designpatterns\trunk\adapter\target\classes;C:\Users\marie\.m2\repository\junit\junit\4.12\junit-4.12.jar;C:\Users\marie\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;C:\Users\marie\.m2\repository\org\mockito\mockito-core\3.2.4\mockito-core-3.2.4.jar;C:\Users\marie\.m2\repository\net\bytebuddy\byte-buddy\1.10.5\byte-buddy-1.10.5.jar;C:\Users\marie\.m2\repository\net\bytebuddy\byte-buddy-agent\1.10.5\byte-buddy-agent-1.10.5.jar;C:\Users\marie\.m2\repository\org\objenesis\objenesis\2.6\objenesis-2.6.jar"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="user.country.format" value="PL"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="25"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="RU"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-25.0.2\bin"/>
+    <property name="sun.java.command" value="C:\Users\marie\AppData\Local\Temp\surefire8452166175814085305\surefirebooter-20261201175508690_3.jar C:\Users\marie\AppData\Local\Temp\surefire8452166175814085305 2026-12-01T17-55-08_536-jvmRun1 surefire-20261201175508690_1tmp surefire_0-20261201175508690_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\L3.3\javatrainings\designpatterns\trunk\adapter\target\test-classes;C:\L3.3\javatrainings\designpatterns\trunk\adapter\target\classes;C:\Users\marie\.m2\repository\junit\junit\4.12\junit-4.12.jar;C:\Users\marie\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;C:\Users\marie\.m2\repository\org\mockito\mockito-core\3.2.4\mockito-core-3.2.4.jar;C:\Users\marie\.m2\repository\net\bytebuddy\byte-buddy\1.10.5\byte-buddy-1.10.5.jar;C:\Users\marie\.m2\repository\net\bytebuddy\byte-buddy-agent\1.10.5\byte-buddy-agent-1.10.5.jar;C:\Users\marie\.m2\repository\org\objenesis\objenesis\2.6\objenesis-2.6.jar"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\marie"/>
+    <property name="user.language" value="ru"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-01-20"/>
+    <property name="java.home" value="C:\Program Files\Java\jdk-25.0.2"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\L3.3\javatrainings\designpatterns\trunk\adapter"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\marie\AppData\Local\Temp\surefire8452166175814085305\surefirebooter-20261201175508690_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="25.0.2+10-LTS-69"/>
+    <property name="user.name" value="marie"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
+    <property name="localRepository" value="C:\Users\marie\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="C:\Users\marie\AppData\Local\Temp\"/>
+    <property name="java.version" value="25.0.2"/>
+    <property name="user.dir" value="C:\L3.3\javatrainings\designpatterns\trunk\adapter"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="user.language.format" value="pl"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="C:\Program Files\Java\jdk-25.0.2\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\Java\jdk-25.0.2\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\2\mingw64\w64devkit\bin;C:\Program Files\Alire\bin;C:\ada;C:\Users\marie\OneDrive\Desktop\Politechnika Wroclawska\Ada\hello\hello.gpr;C:\Users\marie\Downloads\alr-2.1.0-installer-x86_64-windows (4).exe;C:\2\mingw64\w64devkit;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\dotnet\;C:\ada;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files\Calibre2\;C:\Users\marie\Downloads\apache-maven-3.10.2-bin\apache-maven-3.10.2\bin;C:\Windows\apache-maven-3.10.2-bin\apache-maven-3.10.2\bin;C:\msys64\ucrt64\bin;C:\Users\marie\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\marie\Downloads\jdk-25_windows-x64_bin\jdk-25.0.2\bin;C:\Users\marie\AppData\Roaming\npm;C:\Users\marie\AppData\Local\Kingsoft\WPS Office\12.1.0.27458\clitool;;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="25.0.2+10-LTS-69"/>
+    <property name="stdin.encoding" value="UTF-8"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="69.0"/>
+  </properties>
+  <testcase name="testShouldCloseDoor" classname="eu.jpereira.trainings.designpatterns.structural.adapter.SimpleDoorControllerTest" time="0.349"/>
+  <testcase name="testShouldThrowExceptionForInexistentDoor" classname="eu.jpereira.trainings.designpatterns.structural.adapter.SimpleDoorControllerTest" time="0.002"/>
+  <testcase name="testShouldThrowExceptionClosingNotManagedDoor" classname="eu.jpereira.trainings.designpatterns.structural.adapter.SimpleDoorControllerTest" time="0.0"/>
+  <testcase name="testShouldOpenDoor" classname="eu.jpereira.trainings.designpatterns.structural.adapter.SimpleDoorControllerTest" time="0.001"/>
+  <testcase name="testShouldNotAddSameElement" classname="eu.jpereira.trainings.designpatterns.structural.adapter.SimpleDoorControllerTest" time="0.001"/>
+</testsuite>
