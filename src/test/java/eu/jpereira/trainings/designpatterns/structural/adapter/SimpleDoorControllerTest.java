@@ -18,6 +18,9 @@ package eu.jpereira.trainings.designpatterns.structural.adapter;
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
 
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+
 import org.junit.Test;
 
 import eu.jpereira.trainings.designpatterns.structural.adapter.exceptions.IncorrectDoorCodeException;

@@ -1,0 +1,13 @@
+C:\L3.3\javatrainings\designpatterns\trunk\adapter\src\main\java\eu\jpereira\trainings\designpatterns\structural\adapter\DoorController.java
+C:\L3.3\javatrainings\designpatterns\trunk\adapter\src\main\java\eu\jpereira\trainings\designpatterns\structural\adapter\DoorNotManagedException.java
+C:\L3.3\javatrainings\designpatterns\trunk\adapter\src\main\java\eu\jpereira\trainings\designpatterns\structural\adapter\exceptions\CodeMismatchException.java
+C:\L3.3\javatrainings\designpatterns\trunk\adapter\src\main\java\eu\jpereira\trainings\designpatterns\structural\adapter\exceptions\IncorrectDoorCodeException.java
+C:\L3.3\javatrainings\designpatterns\trunk\adapter\src\main\java\eu\jpereira\trainings\designpatterns\structural\adapter\model\Door.java
+C:\L3.3\javatrainings\designpatterns\trunk\adapter\src\main\java\eu\jpereira\trainings\designpatterns\structural\adapter\model\SimpleDoor.java
+C:\L3.3\javatrainings\designpatterns\trunk\adapter\src\main\java\eu\jpereira\trainings\designpatterns\structural\adapter\SimpleDoorController.java
+C:\L3.3\javatrainings\designpatterns\trunk\adapter\src\main\java\eu\jpereira\trainings\designpatterns\structural\adapter\thirdparty\exceptions\CannotChangeCodeForUnlockedDoor.java
+C:\L3.3\javatrainings\designpatterns\trunk\adapter\src\main\java\eu\jpereira\trainings\designpatterns\structural\adapter\thirdparty\exceptions\CannotChangeStateOfLockedDoor.java
+C:\L3.3\javatrainings\designpatterns\trunk\adapter\src\main\java\eu\jpereira\trainings\designpatterns\structural\adapter\thirdparty\exceptions\CannotUnlockDoorException.java
+C:\L3.3\javatrainings\designpatterns\trunk\adapter\src\main\java\eu\jpereira\trainings\designpatterns\structural\adapter\thirdparty\ThirdPartyDoor.java
+C:\L3.3\javatrainings\designpatterns\trunk\adapter\src\main\java\eu\jpereira\trainings\designpatterns\structural\adapter\thirdparty\ThirdPartyDoorAdapter.java
+C:\L3.3\javatrainings\designpatterns\trunk\adapter\src\main\java\eu\jpereira\trainings\designpatterns\structural\adapter\thirdparty\ThirdPartyDoorObjectAdapter.java

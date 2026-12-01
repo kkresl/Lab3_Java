@@ -23,7 +23,7 @@ package eu.jpereira.trainings.designpatterns.structural.adapter.exceptions;
 public class IncorrectDoorCodeException extends Exception {
 
 	/**
-	 * @param e
+	 * @param
 	 */
 	public IncorrectDoorCodeException(Exception e) {
 		super(e);

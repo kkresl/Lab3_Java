@@ -20,6 +20,9 @@ import eu.jpereira.trainings.designpatterns.structural.adapter.DoorTest;
 import eu.jpereira.trainings.designpatterns.structural.adapter.model.Door;
 import eu.jpereira.trainings.designpatterns.structural.adapter.model.SimpleDoor;
 
+import eu.jpereira.trainings.designpatterns.structural.adapter.thirdparty.ThirdPartyDoor;
+import eu.jpereira.trainings.designpatterns.structural.adapter.thirdparty.ThirdPartyDoorAdapter;
+
 /**
  * @author windows
  * 
@@ -29,14 +32,16 @@ public class ThirdPartyAdapterTest extends DoorTest {
 
 	@Override
 	protected Door createDoorUnderTest() {
-		return new SimpleDoor();
-		//return new ThirdPartyDoorAdaper();
+		return new ThirdPartyDoorAdapter();
+		// тесты проверяли именно нашу новую реализацию - адаптер ThirdPartyDoorAdaper, а не какую-то другую дверь
+		// Метод должен вернуть объект типа Door, но мы возвращаем не его
+		// Потому что наш адаптер реализует интерфейс Door
 	}
 
 	@Override
 	protected String getDefaultDoorCode() {
-		return SimpleDoor.DEFAULT_DOOR_CODE;
-		//return ThirdPartyDoor.DEFAULT_CODE;
+		return ThirdPartyDoor.DEFAULT_CODE;
+		//Получаем стандартный код двери из стороннего класса
 	}
 
 }
