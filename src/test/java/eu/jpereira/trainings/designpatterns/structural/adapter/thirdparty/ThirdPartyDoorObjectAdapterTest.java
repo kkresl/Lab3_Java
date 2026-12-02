@@ -28,13 +28,21 @@ import eu.jpereira.trainings.designpatterns.structural.adapter.thirdparty.ThirdP
  *
  */
 public class ThirdPartyDoorObjectAdapterTest extends DoorTest{
+	// extends DoorTest получает методы и тесты родительского класса DoorTest
+	//Я собираюсь переопределить метод, который уже существует в родительском классе
 	@Override
 	protected Door createDoorUnderTest() {
 		return new ThirdPartyDoorObjectAdapter();
 	}
+	//protected — модификатор доступа
+	// Door — это тип возвращаемого значения метода (интерфейс)
 
 	@Override
 	protected String getDefaultDoorCode() {
 		return ThirdPartyDoor.DEFAULT_CODE;
 	}
 }
+
+
+//mvn test-compile
+//mvn test -Dtest=ThirdPartyDoorObjectAdapterTest

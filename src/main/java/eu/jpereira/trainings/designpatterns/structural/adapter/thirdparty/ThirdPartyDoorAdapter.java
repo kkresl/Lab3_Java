@@ -56,7 +56,6 @@ public class ThirdPartyDoorAdapter extends ThirdPartyDoor implements Door {
             throw new CodeMismatchException();
 
         }
-
         // убеждаемся что oldCode открывает дверь
         try {
             unlock(oldCode);
@@ -64,8 +63,6 @@ public class ThirdPartyDoorAdapter extends ThirdPartyDoor implements Door {
         } catch (CannotUnlockDoorException e) {
             throw new IncorrectDoorCodeException(e);
         }
-
-
         // Запираем дверь и сохраняем новый код
         try{
             setNewLockCode(newCode);
@@ -73,8 +70,6 @@ public class ThirdPartyDoorAdapter extends ThirdPartyDoor implements Door {
         } catch (CannotChangeCodeForUnlockedDoor e) {
             throw new IllegalStateException(e);
         }
-
-
     }
 
     @Override

@@ -45,3 +45,6 @@ public class ThirdPartyAdapterTest extends DoorTest {
 	}
 
 }
+
+//mvn test-compile
+//mvn test -Dtest=ThirdPartyAdapterTest
