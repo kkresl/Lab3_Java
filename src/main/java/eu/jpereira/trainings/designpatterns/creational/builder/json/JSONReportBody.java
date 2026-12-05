@@ -17,29 +17,24 @@ package eu.jpereira.trainings.designpatterns.creational.builder.json;
 
 import eu.jpereira.trainings.designpatterns.creational.builder.model.ReportBody;
 
-/**
- * For training purposes only!
- * @author jpereira
- *
- */
+
+// implements класс реализует интерфейс ReportBody
 public class JSONReportBody implements ReportBody{
 
+	//StringBuilder — класс Java, предназначенный для создания и изменения строк
 	private StringBuilder stringBuilder = new StringBuilder();
-	/* (non-Javadoc)
-	 * @see eu.jpereira.trainings.designpatterns.creational.builder.ReportBody#getAsString()
-	 */
+
+	//метод возвращает содержимое нашего отчёта
+	//получаем обычную строку, а не сам обьект
 	@Override
 	public Object getAsString() {
 		return this.stringBuilder.toString();
 	}
 
-	/**
-	 * @param content
-	 */
+	//добавляем текст в конец
 	public void addContent(String content) {
 		stringBuilder.append(content);
 		
 	}
-	
 
 }
