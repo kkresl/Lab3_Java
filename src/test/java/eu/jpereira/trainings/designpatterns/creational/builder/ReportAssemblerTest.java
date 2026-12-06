@@ -35,11 +35,15 @@ public class ReportAssemblerTest {
 
 	@Test
 	public void testAssembleJSONReportBody() {
+		// Создаём сборщик с JSON-строителем
 		ReportAssembler assembler = new ReportAssembler(new JSONReportBuilder());
+		// Передаём тестовые данные о продаже
 		assembler.setSaleEntry(createDummySaleEntry());
+		// Запускаем сборку и получаем готовый отчёт
 		Report report = assembler.getReport();
 
 		String expected = "sale:{customer:{name:\"Bob\",phone:\"1232232\"},items:[{name:\"Computer\",quantity:2,price:99.9},{name:\"Printer\",quantity:1,price:79.8}]}";
+		// Сравниваем ожидаемую строку с фактическим результатом
 		assertEquals(expected, report.getAsString());
 	}
 
@@ -72,6 +76,7 @@ public class ReportAssemblerTest {
 	/**
 	 * @return
 	 */
+	// Создаёт тестовую продажу с покупателем Bob и двумя товарами
 	private SaleEntry createDummySaleEntry() {
 
 		SaleEntry saleEntry = new SaleEntry();

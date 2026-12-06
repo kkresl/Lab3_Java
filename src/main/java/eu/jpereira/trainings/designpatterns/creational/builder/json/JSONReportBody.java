@@ -21,8 +21,9 @@ import eu.jpereira.trainings.designpatterns.creational.builder.model.ReportBody;
 // implements класс реализует интерфейс ReportBody
 public class JSONReportBody implements ReportBody{
 
-	//StringBuilder — класс Java, предназначенный для создания и изменения строк
-	private StringBuilder stringBuilder = new StringBuilder();
+	//StringBuilder — класс, предназначенный для создания и изменения строк
+	//final ссылку на другой объект нельзя будет присвоить этому полю повторно
+	private final StringBuilder stringBuilder = new StringBuilder();
 
 	//метод возвращает содержимое нашего отчёта
 	//получаем обычную строку, а не сам обьект
