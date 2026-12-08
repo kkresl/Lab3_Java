@@ -15,6 +15,9 @@
  */
 package eu.jpereira.trainings.designpatterns.creational.factorymethod;
 
+//общая заготовка для отчётов: хранит текст отчёта, отдаёт его наружу и даёт
+// наследникам защищённый способ записать контент, чтобы не дублировать этот
+// код в каждом формате
 public abstract class AbstractReport implements Report {
 
 	private String reportContent;
@@ -27,5 +30,4 @@ public abstract class AbstractReport implements Report {
 	protected void setReportContent(String content) {
 		this.reportContent = content;
 	}
-
 }

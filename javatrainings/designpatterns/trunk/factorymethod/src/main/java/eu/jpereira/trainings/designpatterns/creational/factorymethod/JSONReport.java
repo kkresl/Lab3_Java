@@ -13,6 +13,9 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
+//конкретный отчёт в формате JSON: собирает строку с данными и
+// записывает её в родительский класс
+
 package eu.jpereira.trainings.designpatterns.creational.factorymethod;
 
 public class JSONReport extends AbstractReport {
@@ -22,5 +25,4 @@ public class JSONReport extends AbstractReport {
 		setReportContent("JSON Report. Name: " + data.getName());
 
 	}
-
 }

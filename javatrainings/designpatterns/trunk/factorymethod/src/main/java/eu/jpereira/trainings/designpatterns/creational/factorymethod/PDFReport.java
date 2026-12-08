@@ -22,5 +22,4 @@ public class PDFReport extends AbstractReport {
 		setReportContent("PDF Report. Name: " + data.getName());
 
 	}
-
 }

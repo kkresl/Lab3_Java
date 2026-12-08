@@ -13,6 +13,9 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
+//общий генератор: задаёт единый порядок создания и заполнения отчёта,
+// делегируя выбор конкретного формата наследникам
+
 package eu.jpereira.trainings.designpatterns.creational.factorymethod;
 
 /**
@@ -20,31 +23,15 @@ package eu.jpereira.trainings.designpatterns.creational.factorymethod;
  * @author jpereira
  *
  */
-public class ReportGenerator {
 
-	/**
-	 * Generate a new report.
-	 * @param data The report data
-	 * @param type the type of report
-	 * @return the generated report, or null of type is unknown
-	 */
-	public Report generateReport(ReportData data, String type) {
 
-		Report generatedReport = null;
+public abstract class ReportGenerator {
 
-		if (type.equals("JSON")) {
-			generatedReport = new JSONReport();
-		} else if (type.equals("XML")) {
-			generatedReport = new XMLReport();
-		} else if (type.equals("HTML")) {
-			generatedReport = new HTMLReport();
-		} else if (type.equals("PDF")) {
-			generatedReport = new PDFReport();
-		}
-		if (generatedReport != null) {
-			generatedReport.generateReport(data);
-		}
-
+	public Report generateReport(ReportData data) {
+		Report generatedReport = createReport();
+		generatedReport.generateReport(data);  //Наполняем созданный отчёт данными
 		return generatedReport;
 	}
+
+	protected abstract Report createReport();
 }
