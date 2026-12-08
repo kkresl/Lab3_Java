@@ -1,7 +1,9 @@
-**/target/
+﻿**/target/
+**/.svn/
 .idea/
 **/.idea/
+.settings/
+**/.settings/
 *.class
 *.iml
-**/.svn/
 **/effective-pom
