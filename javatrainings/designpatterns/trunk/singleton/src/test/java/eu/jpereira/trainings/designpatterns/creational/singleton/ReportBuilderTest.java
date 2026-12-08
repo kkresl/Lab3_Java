@@ -84,16 +84,38 @@ public class ReportBuilderTest {
 	/**
 	 * Will measure init type for the lazy singleton.
 	 */
+
+	//update test
 	@Test
-	public void measureInitializeTime() {
-		long startTime = System.currentTimeMillis();
-		ReportBuilder.getInstance();
-		System.out.println("First call took: " + (System.currentTimeMillis() - startTime) + " ms");
+	public void measureRepeatedCalls() throws InterruptedException {
+		ReportBuilder.getInstance();           // прогрев: создаём экземпляр до замера
+		final int CALLS = 10000000;
 
-		startTime = System.currentTimeMillis();
-		ReportBuilder.getInstance();
-		System.out.println("Second call took: " + (System.currentTimeMillis() - startTime) + " ms");
+		// Замер в одном потоке: конкуренции за монитор нет
+		long start = System.nanoTime();
+		for (int i = 0; i < CALLS; i++) {
+			ReportBuilder.getInstance();
+		}
+		System.out.println("1 thread: " + (System.nanoTime() - start) / 1000000 + " ms");
 
+		// 10 потоков (конкуренция за монитор)
+		List<Thread> threads = new ArrayList<Thread>();
+		start = System.nanoTime();
+		for (int t = 0; t < 10; t++) {
+			Thread th = new Thread(new Runnable() {
+				public void run() {
+					for (int i = 0; i < CALLS / 10; i++) {
+						ReportBuilder.getInstance();
+					}
+				}
+			});
+			threads.add(th);
+			th.start();
+		}
+		for (Thread th : threads) {
+			th.join();
+		}
+		System.out.println("10 threads: " + (System.nanoTime() - start) / 1000000 + " ms");
 	}
 
 	class Worker implements Runnable {
@@ -136,3 +158,7 @@ public class ReportBuilderTest {
 
 	}
 }
+
+//cd C:\l3.2\javatrainings\designpatterns\trunk\singleton
+//mvn test-compile
+//mvn test -Dtest=ReportBuilderTest

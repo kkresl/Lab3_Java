@@ -27,6 +27,7 @@ import eu.jpereira.trainings.designpatterns.creational.singleton.crwaling.SiteCr
  * @author Joao Pereira
  * 
  */
+
 public class ReportBuilder {
 
 	// Instance variables
@@ -36,7 +37,7 @@ public class ReportBuilder {
 
 	// Class variables
 	// Single instance
-	private static ReportBuilder instance;
+	private static volatile ReportBuilder instance;
 	private static List<String> configuredSites;
 
 	// Class initializer block
@@ -48,7 +49,8 @@ public class ReportBuilder {
 		configuredSites.add("http://stackoverflow.com");
 	}
 
-	public ReportBuilder() {
+	//public - private
+	private ReportBuilder() {
 		initiatlize();
 	}
 
@@ -77,7 +79,7 @@ public class ReportBuilder {
 
 	/**
 	 * Factory method with default implementation
-	 * 
+	 *
 	 * @return
 	 */
 	protected SiteCrawler createSiteCrawler() {
@@ -87,23 +89,44 @@ public class ReportBuilder {
 
 	/**
 	 * Get a single instance of type ReportBuilder
-	 * 
+	 *
 	 * @return A single instance
 	 */
+	//1 thread: 7 ms
+	//10 threads: 20 ms
+	//double-checked locking
+
 	public static ReportBuilder getInstance() {
-		System.out.println("Getting instance for Thread " + Thread.currentThread().getId());
 		if (instance == null) {
-			System.out.println("Instance is null for Thread " + Thread.currentThread().getId());
-			instance = new ReportBuilder();
-			System.out.println("Returing " + instance.hashCode() + " instance to Thread " + Thread.currentThread().getId());
+			//блокировка при первом создании
+			synchronized (ReportBuilder.class) {
+				if (instance == null) {          // 2-я проверка внутри блокировки
+					instance = new ReportBuilder();
+				}
+			}
 		}
 		return instance;
 	}
 
+
+	/*
+	//synchronized method
+	//1 thread: 67 ms
+	//10 threads: 512 ms
+
+	public static synchronized ReportBuilder getInstance() {
+		// блокировка каждый раз
+		if (instance == null) {
+			instance = new ReportBuilder();
+		}
+		return instance;
+	}
+	*/
+
 	/**
-	 * 
+	 *
 	 * @return the sitesContens
-	 * 
+	 *
 	 */
 	public Map<String, StringBuffer> getSitesContens() {
 
