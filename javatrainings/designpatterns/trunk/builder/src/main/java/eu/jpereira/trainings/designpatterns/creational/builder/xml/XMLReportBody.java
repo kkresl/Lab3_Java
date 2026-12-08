@@ -25,7 +25,8 @@ import eu.jpereira.trainings.designpatterns.creational.builder.model.ReportBody;
  */
 public class XMLReportBody implements ReportBody {
 
-	private StringBuilder stringBuilder = new StringBuilder();
+	//final ссылку на другой объект нельзя будет присвоить этому полю повторно
+	private final StringBuilder stringBuilder = new StringBuilder();
 
 	/*
 	 * (non-Javadoc)
@@ -33,12 +34,14 @@ public class XMLReportBody implements ReportBody {
 	 * @see eu.jpereira.trainings.designpatterns.creational.builder.ReportBody#
 	 * getAsString()
 	 */
+	//метод возвращает содержимое нашего отчёта
+	//получаем обычную строку, а не сам обьект
 	@Override
 	public Object getAsString() {
-
 		return stringBuilder.toString();
 	}
 
+	//добавляем текст в конец
 	public void putContent(Object content) {
 		this.stringBuilder.append(content);
 	}
