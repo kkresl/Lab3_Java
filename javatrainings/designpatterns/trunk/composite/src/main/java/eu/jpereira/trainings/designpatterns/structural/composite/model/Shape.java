@@ -13,6 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
+
 package eu.jpereira.trainings.designpatterns.structural.composite.model;
 
 
@@ -31,8 +32,8 @@ public abstract class Shape {
 	 * @return an compositeShape instance if this is an composite, null
 	 *         otherwise
 	 */
+	// По умолчанию считаем, что фигура не является контейнером
 	public CompositeShape asComposite() {
-		//TODO: Implement
 		return null;
 	}
 
@@ -44,11 +45,12 @@ public abstract class Shape {
 	 * @param yIncremet
 	 *            The increment in the Y axis
 	 */
+	// работаем с самим контейнером, и добавлять фигуры в его список
 	public void move(int xIncrement, int yIncrement) {
 		this.x += xIncrement;
 		this.y += yIncrement;
 		// if is composite, delegate to children
-		//TODO: COmplete
+
 	}
 
 	/**

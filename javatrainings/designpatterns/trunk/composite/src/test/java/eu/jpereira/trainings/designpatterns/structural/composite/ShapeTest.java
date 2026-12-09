@@ -183,3 +183,7 @@ public class ShapeTest {
 	
 	
 }
+
+//cd C:\l3.2\javatrainings\designpatterns\trunk\composite
+//mvn test-compile
+//mvn test -Dtest=ShapeTest

@@ -13,8 +13,11 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
+
+// изменения
 package eu.jpereira.trainings.designpatterns.structural.composite.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -30,66 +33,74 @@ public abstract class CompositeShape extends Shape {
 		this.shapes = createShapesList();
 	}
 
-	/**
-	 * Remove a shape from this shape childrens
-	 * 
-	 * @param shape
-	 *            the shape to remove
-	 * @return true if the shape was present and was removed, false if the shape
-	 *         was not present
-	 */
+	// Составная фигура возвращает саму себя
+	@Override
+	public CompositeShape asComposite() {
+		return this;
+	}
+
+
 	public boolean removeShape(Shape shape) {
-		// TODO: implement
-		return false;
+		return shapes.remove(shape);
+		// true, если фигура была в списке и удалена
 
 	}
 
-	/**
-	 * Return the total shapes count in case this is a composite
-	 * 
-	 * @return the total count of shapes if the shape is composite. -1 otherwise
+	/*
+	 Двигаем саму фигуру (super.move) и затем каждого ребёнка.
+	 Дети сами вызовут move у своих детей, поэтому движение
+	 проходит по всему поддереву. Родитель при движении ребёнка не двигается
 	 */
+	@Override
+	public void move(int xIncrement, int yIncrement) {
+		super.move(xIncrement, yIncrement);
+		for (Shape child : shapes) {
+			child.move(xIncrement, yIncrement);
+		}
+	}
+
 	public int getShapeCount() {
-		// TODO: implement
-		return 0;
+		return shapes.size();
 
 	}
 
-	/**
-	 * Add a shape to this shape.
-	 * 
-	 * @param shape
-	 *            The shape to add
-	 * @throws ShapeDoesNotSupportChildren
-	 *             if this shape is not a composite
-	 */
+
 	public void addShape(Shape shape) {
-		// TODO: Implement
+		shapes.add(shape);
 	}
 
 	public List<Shape> getShapes() {
-		// TODO: Implement
-		return null;
-
+		return shapes;
 	}
 
-	/**
-	 * @param circle
-	 * @return
-	 */
-	public List<Shape> getShapesByType(ShapeType circle) {
-		return null;
-		// TODO: Implement
+
+	//Прямые дети заданного типа (возвращаем новый список-копию)
+	public List<Shape> getShapesByType(ShapeType type) {
+		List<Shape> result = new ArrayList<Shape>();
+		for (Shape child : shapes) {
+			if (child.getType() == type) {
+				result.add(child);
+			}
+		}
+		return result;
 	}
 
-	/**
-	 * Return all shapes that are leafs in the tree
-	 * 
-	 * @return
+
+
+	/*
+	Все листья дерева. Для ребёнка-контейнера рекурсивно собираем
+	его листья, для ребёнка-листа добавляем его самого
 	 */
 	public List<Shape> getLeafShapes() {
-		// TODO: Implement
-		return null;
+		List<Shape> leafs = new ArrayList<Shape>();
+		for (Shape child : shapes) {
+			if (child.asComposite() != null) {
+				leafs.addAll(child.asComposite().getLeafShapes());
+			} else {
+				leafs.add(child);
+			}
+		}
+		return leafs;
 	}
 
 	/**
@@ -98,7 +109,6 @@ public abstract class CompositeShape extends Shape {
 	 * @return
 	 */
 	protected List<Shape> createShapesList() {
-		return null;
-		// TODO: Implement
+		return new ArrayList<Shape>();
 	}
 }
