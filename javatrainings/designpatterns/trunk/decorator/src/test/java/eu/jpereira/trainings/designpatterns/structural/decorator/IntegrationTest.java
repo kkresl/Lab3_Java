@@ -51,3 +51,6 @@ public class IntegrationTest {
 		return new SocialPublisher();
 	}
 }
+
+//mvn test-compile
+//mvn test -Dtest=IntegrationTest

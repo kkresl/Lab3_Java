@@ -129,10 +129,7 @@ public abstract class SocialChannelBuilder {
 	}
 
 	
-	/**
-	 * @param messageTruncator
-	 * @return
-	 */
+
 	public SocialChannelBuilder with(SocialChannelDecorator decorator) {
 		this.decorators.push(decorator);
 		return this;
