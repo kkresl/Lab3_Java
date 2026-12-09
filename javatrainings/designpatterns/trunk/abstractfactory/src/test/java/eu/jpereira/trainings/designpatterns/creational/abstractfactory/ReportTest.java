@@ -15,6 +15,8 @@
  */
 package eu.jpereira.trainings.designpatterns.creational.abstractfactory;
 
+import eu.jpereira.trainings.designpatterns.creational.abstractfactory.json.JSONReportFactory;
+import eu.jpereira.trainings.designpatterns.creational.abstractfactory.xml.XMLReportFactory;
 import org.junit.Test;
 
 import eu.jpereira.trainings.designpatterns.creational.abstractfactory.Report;
@@ -30,22 +32,21 @@ public class ReportTest {
 
 	@Test
 	public void testCreateJSONReport() {
-
-		Report report = new Report("JSON");
+		Report report = new Report(new JSONReportFactory());
 		assertEquals("JSON", report.getBody().getType());
 		assertEquals("JSON", report.getHeader().getType());
 		assertEquals("JSON", report.getFooter().getType());
-
 	}
 
 	@Test
 	public void testCreateXMLReport() {
-
-		Report report = new Report("XML");
+		Report report = new Report(new XMLReportFactory());
 		assertEquals("XML", report.getBody().getType());
 		assertEquals("XML", report.getHeader().getType());
 		assertEquals("XML", report.getFooter().getType());
-
 	}
-
 }
+
+//C:\l3.2\javatrainings\designpatterns\trunk\abstractfactory
+//mvn test-compile
+//mvn test -Dtest=ReportTest
