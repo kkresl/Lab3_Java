@@ -15,55 +15,37 @@
  */
 package eu.jpereira.trainings.designpatterns.behavioral.state.appliance.state;
 
-/**
- * @author windows
- *
- */
+
 public class UnknowState implements ApplianceStateBehavior {
 
-	/* (non-Javadoc)
-	 * @see eu.jpereira.trainings.designpatterns.behavioral.state.appliance.state.ApplianceStateBehavior#getState()
-	 */
+
 	@Override
 	public ApplianceState getState() {
-		// TODO Auto-generated method stub
-		return null;
+		return ApplianceState.UNKNOW;
 	}
 
-	/* (non-Javadoc)
-	 * @see eu.jpereira.trainings.designpatterns.behavioral.state.appliance.state.ApplianceStateBehavior#start()
-	 */
+
+	//Мы не знаем текущее состояние прибора, поэтому не можем безопасно выполнить переход в STARTED
 	@Override
 	public ApplianceStateBehavior start() {
-		// TODO Auto-generated method stub
-		return null;
+		return this;
 	}
 
-	/* (non-Javadoc)
-	 * @see eu.jpereira.trainings.designpatterns.behavioral.state.appliance.state.ApplianceStateBehavior#stop()
-	 */
+
 	@Override
 	public ApplianceStateBehavior stop() {
-		// TODO Auto-generated method stub
-		return null;
+		return this;
 	}
 
-	/* (non-Javadoc)
-	 * @see eu.jpereira.trainings.designpatterns.behavioral.state.appliance.state.ApplianceStateBehavior#turnOn()
-	 */
+
 	@Override
 	public ApplianceStateBehavior turnOn() {
-		// TODO Auto-generated method stub
-		return null;
+		return ApplianceState.ON.getStateBehavior();
 	}
 
-	/* (non-Javadoc)
-	 * @see eu.jpereira.trainings.designpatterns.behavioral.state.appliance.state.ApplianceStateBehavior#turnOff()
-	 */
 	@Override
 	public ApplianceStateBehavior turnOff() {
-		// TODO Auto-generated method stub
-		return null;
+		return ApplianceState.OFF.getStateBehavior();
 	}
 
 }

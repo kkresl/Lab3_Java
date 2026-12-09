@@ -15,53 +15,38 @@
  */
 package eu.jpereira.trainings.designpatterns.behavioral.state.appliance.state;
 
-/**
- * @author jpereira
- *
- *TODO: Find TODOs in this file and complete them
- */
+//исходное состояние ON
 public class OnState implements ApplianceStateBehavior {
 
-	/* (non-Javadoc)
-	 * @see eu.jpereira.trainings.designpatterns.behavioral.state.appliance.state.ApplianceStateBehavior#getState()
-	 */
+
 	@Override
 	public ApplianceState getState() {
-		return null;
-		//TODO: return the correnponding state enum. This represents the ON State, so return ApplianceState.ON;
+		return ApplianceState.ON;
+		//return the correnponding state enum. This represents the ON State, so return ApplianceState.ON;
 	}
 
-	/* (non-Javadoc)
-	 * @see eu.jpereira.trainings.designpatterns.behavioral.state.appliance.state.ApplianceStateBehavior#start()
-	 */
+
 	@Override
 	public ApplianceStateBehavior start() {
-		//TODO: return the STARTED Behavior ApplianceState.STARTED.getStateBehavior()
-		return null;
+		//Это означает, что если прибор включён и мы вызываем start(), он переходит из состояния ON в STARTED
+		return ApplianceState.STARTED.getStateBehavior();
 		
 	}
 
-	/* (non-Javadoc)
-	 * @see eu.jpereira.trainings.designpatterns.behavioral.state.appliance.state.ApplianceStateBehavior#stop()
-	 */
+
 	@Override
 	public ApplianceStateBehavior stop() {
 		//Can't stop from ON state
 		return this;
 	}
 
-	/* (non-Javadoc)
-	 * @see eu.jpereira.trainings.designpatterns.behavioral.state.appliance.state.ApplianceStateBehavior#turnOn()
-	 */
 	@Override
 	public ApplianceStateBehavior turnOn() {
 		//Already on
 		return this;
 	}
 
-	/* (non-Javadoc)
-	 * @see eu.jpereira.trainings.designpatterns.behavioral.state.appliance.state.ApplianceStateBehavior#turnOff()
-	 */
+
 	@Override
 	public ApplianceStateBehavior turnOff() {
 		//Go Off

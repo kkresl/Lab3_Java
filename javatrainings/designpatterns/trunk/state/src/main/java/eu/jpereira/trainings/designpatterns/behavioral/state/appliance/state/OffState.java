@@ -15,12 +15,8 @@
  */
 package eu.jpereira.trainings.designpatterns.behavioral.state.appliance.state;
 
-/**
- * @author jpereira
- * 
- * TODO: Find the TODOs in this file and complete them
- *
- */
+
+//исходное состояние OFF
 public class OffState implements ApplianceStateBehavior {
 
 	/* (non-Javadoc)
@@ -28,7 +24,6 @@ public class OffState implements ApplianceStateBehavior {
 	 */
 	@Override
 	public ApplianceState getState() {
-		
 		return ApplianceState.OFF;
 	}
 
@@ -37,12 +32,8 @@ public class OffState implements ApplianceStateBehavior {
 	 */
 	@Override
 	public ApplianceStateBehavior start() {
-		
-		//Do nothing, can't go to started when off. Must return the same state
-		//TODO: Return a reference to this object
-		return null;
-		
-		
+		return this;
+		//ссылка на текущий объект OffState
 	}
 
 	/* (non-Javadoc)
@@ -50,9 +41,8 @@ public class OffState implements ApplianceStateBehavior {
 	 */
 	@Override
 	public ApplianceStateBehavior stop() {
-		//Do nothing. Can't go from OFF to STOPPED
-		//TODO: Return a reference to this object
-		return null;
+		//ссылка на текущий объект OffState
+		return this;
 	}
 
 	/* (non-Javadoc)
@@ -60,10 +50,8 @@ public class OffState implements ApplianceStateBehavior {
 	 */
 	@Override
 	public ApplianceStateBehavior turnOn() {
-		//Can go from OFF state (this) to ON state
-		//TODO: Return the behavior for ON .Example: return ApplianceState.ON.getStateBehavior();
-		
-		return null;
+		// Переходим из OFF в ON
+		return ApplianceState.ON.getStateBehavior();
 	}
 
 	/* (non-Javadoc)
@@ -71,7 +59,7 @@ public class OffState implements ApplianceStateBehavior {
 	 */
 	@Override
 	public ApplianceStateBehavior turnOff() {
-		//Do nothing. It's already off
+		//прибор уже выключен
 		return this;
 	}
 

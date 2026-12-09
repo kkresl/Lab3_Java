@@ -77,3 +77,8 @@ public class ApplianceStateBehaviorTest {
 	}
 
 }
+
+
+//cd C:\l3.2\javatrainings\designpatterns\trunk\state
+//mvn test-compile
+//mvn test -Dtest=ApplianceStateBehaviorTest
