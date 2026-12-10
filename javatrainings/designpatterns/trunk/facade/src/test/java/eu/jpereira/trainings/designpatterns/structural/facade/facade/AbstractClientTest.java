@@ -17,6 +17,7 @@ package eu.jpereira.trainings.designpatterns.structural.facade.facade;
 
 import static org.mockito.Mockito.mock;
 
+import eu.jpereira.trainings.designpatterns.structural.facade.BookstoreFacade;
 import org.junit.Before;
 
 import eu.jpereira.trainings.designpatterns.structural.facade.service.BookDBService;
@@ -30,7 +31,7 @@ import eu.jpereira.trainings.designpatterns.structural.facade.service.fake.FakeC
  * @author jpereira
  * 
  */
-public class AbstractClientTest {
+public abstract class AbstractClientTest {
 
 	// Get the required services
 	protected CustomerDBService customerService;
@@ -95,4 +96,5 @@ public class AbstractClientTest {
 		return mock(WharehouseService.class);
 	}
 
+    protected abstract BookstoreFacade createFacade();
 }
